@@ -1,5 +1,5 @@
-Welcome to the shs2py wiki!
+Welcome to the shs4py wiki!
 
-SHS2py is the python package of the optimizer of a scaled hypersphere search method.
+SHS4py is the python package of the optimizer of a scaled hypersphere search method.
 
 Please wait for a publication about this method.
