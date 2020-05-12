@@ -8,7 +8,7 @@ SHS4py is the python package of the optimizer of a scaled hypersphere search met
 
 Please wait for a publication about this method.
 
-_**Environment**_
+#_**Environment**_
 
 At first, next package is required to use SHS4py;
 
@@ -32,7 +32,7 @@ Furthermore, you can use GPGPU acceleration by using next package.
 
 cupy 6.0.0
 
-_**function**_
+#_**function**_
 
 SHS4py.SHSearch(f, grad, hessian,
 
