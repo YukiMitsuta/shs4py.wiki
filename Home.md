@@ -32,7 +32,7 @@ Furthermore, you can use GPGPU acceleration by using next package.
 
 cupy 6.0.0
 
-**function**
+`_**function**_`
 
 SHS4py.SHSearch(f, grad, hessian,
 
