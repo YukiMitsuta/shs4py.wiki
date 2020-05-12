@@ -2,28 +2,24 @@ Welcome to the shs4py wiki!
 
 SHS4py is the python package of the optimizer of a scaled hypersphere search method[1][2].
 
-[1] Ohno, K.; Maeda, S. Chem. Phys. Lett. 2004, 384 (4–6), 277–282. 
-
+[1] Ohno, K.; Maeda, S. Chem. Phys. Lett. 2004, 384 (4–6), 277–282.  
 [2] Maeda, S.; Ohno, K. Chem. Phys. Lett. 2005, 404 (1–3), 95–99.
 
 Please wait for a publication about this method.
 
-#Environment
+# Environment
 
 At first, next package is required to use SHS4py;
 
-numpy 1.18.1
-
-scipy 1.4.1
-
+numpy 1.18.1  
+scipy 1.4.1  
 fasteners 0.15
-
 
 In addition, next packages are required to accelerate the calculations.
 
 cython 0.29.15
 
-In calculations of free energy surfaces of metadynamics, further accelerations can be applied. 
+In calculations of free energy surfaces of metadynamics, further accelerations can be applied.  
 If your workstation has MPI multiprocessing, you can use multithread calculation by using next package.
 
 mpi4py 3.0.3
@@ -32,45 +28,26 @@ Furthermore, you can use GPGPU acceleration by using next package.
 
 cupy 6.0.0
 
-#_**function**_
+# function
 
-SHS4py.SHSearch(f, grad, hessian,
+SHS4py.SHSearch(f, grad, hessian,  
+&emsp;importinitialpointQ = True, initialpoints = None, initialTSpoints = [],  
+&emsp;SHSrank = 0, SHSroot = 0, SHSsize = 1, SHScomm = None, optdigTH = False,  
+&emsp;eigNth = - 1.0e30, const = False)
 
-importinitialpointQ = True, initialpoints = None, initialTSpoints = [],
-
-SHSrank = 0, SHSroot = 0, SHSsize = 1, SHScomm = None, optdigTH = False,
-
-eigNth = - 1.0e30, const = False):
-
-parameters:
-
-f	: function to calculate potential as f(x)
-
-grad	: function to calculate gradient as grad(x)
-
-hessian	: function to calculate hessian as hessian(x)
-
-importinitialpointQ	: if true, initial points are imported from 	
-
-"%s/jobfiles_meta/initialpoint.csv"%const.pwdpath
-
-initialpoints	: initial points of EQ optimizations
-
-initialTSpoints : initial points of TS optimizations
-
-SHSrank	: rank of MPI
-
-SHSroot	: root rank of MPI
-
-SHScomm	: communicate class of mpi4py
-
-optdigTH : the threshold of potential
-
-(in metadynamics calculation, the area f(x) < optdigTH as confidence)
-
-eigNth	: threshold of eigen value of hessian on EQ and TS point
-
-because the points that have small eigen valule, which mean the plain area, cannot apply SHS
-
-const	: class of constants
+parameters:  
+f	: function to calculate potential as f(x)  
+grad	: function to calculate gradient as grad(x)  
+hessian	: function to calculate hessian as hessian(x)  
+importinitialpointQ: if true, initial points are imported from "%s/jobfiles_meta/initialpoint.csv"%const.pwdpath  
+initialpoints	: initial points of EQ optimizations  
+initialTSpoints : initial points of TS optimizations  
+SHSrank	: rank of MPI    
+SHSroot	: root rank of MPI 
+SHScomm	: communicate class of mpi4py  
+optdigTH : the threshold of potential  
+&emsp;(in metadynamics calculation, the area f(x) < optdigTH as confidence)  
+eigNth	: threshold of eigen value of hessian on EQ and TS point  
+&emsp;because the points that have small eigen valule, which mean the plain area, cannot apply SHS  
+const	: class of constants  
 
