@@ -8,7 +8,7 @@ SHS4py is the python package of the optimizer of a scaled hypersphere search met
 
 Please wait for a publication about this method.
 
-**Environment**
+_**Environment**_
 
 At first, next package is required to use SHS4py;
 
