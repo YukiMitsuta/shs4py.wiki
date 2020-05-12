@@ -60,3 +60,56 @@ https://www.sfu.ca/~ssurjano/camel6.html
 <img src="https://latex.codecogs.com/gif.latex?f(x_1,x_2)=(4 -2.1 x_1^2+x_1^4/3) x_1^2+x_1 x_2 +(-4+4x_2^2)x_2^2" />  
 (3) sin cross sin  
 <img src="https://latex.codecogs.com/gif.latex?f({x_1,x_2})=\sin(\pi x_1)\sin(\pi x_2)" />  
+
+Here we try to calculate Stybinski–Tang function. At first, please put the SHS4py package to the path that can import it.
+```
+$cp -r /path/to/SHS4py/ ./
+$mkdir CONTROL/ 
+$cp /path/to/SHS4py/sample/StyblinskiTang.py ./
+$ls 
+  CONTROL/	Styblinski_Tang.py*	SHS2py/	
+$./Styblinski_Tang.py
+```
+After the calculation, the result is placed in a directory `jobfiles_meta`.
+```
+$ls 
+  CONTROL/	Styblinski_Tang.py*	
+  SHS4py/		jobfiles_meta/
+$cd jobfiles_meta/
+$ls
+  ./       EQ0002/  TS0001/   TS0004/           eqlist.csv
+  ../      EQ0003/  TS0002/   connections.csv   tslist.csv
+  EQ0001/  EQ0004/  TS0003/   constants.txt
+```
+The result of calculation is shown in `eqlist.csv`, `tslist.csv` and `connections.csv`. The reaction path network can construct the data in `connections.csv`.
+
+# Metadynamics
+To analyze the result of a metadynamics simulation, the result file (HILLS) and setting file (./plumed.dat)
+```
+$cp /path/to/metadynamics/HILLS ./
+$cp /path/to/metadynamics/plumed.dat ./
+$cp -r /path/to/SHS4py ./
+$mkdir CONTROL/ 
+$cp SHS4py/run.py ./
+$./run.py
+```
+If you want to use MPI4PY to parallelize your calculation, set `constC.calc_mpiQ = True` in `run.py` and 
+```
+$mpirun -np ((number of process)) ./run.py
+```
+If you want to use Cython to accelerate your calculation, set `constC.cythonQ = True` in `run.py` and compile 
+```
+$cd SHS4py
+$sh ./cythonsetup.sh
+```
+If you want to use cupy to accelerate by using GPGPU, set `constC.calc_cupyQ = True` in `run.py`.
+
+In addition, SHS4py can parallelize for SHS in each EQ points, which is the most efficient parallelize method. For example, if you want to parallelize 4 jobs, you use a bash script like as...
+```bash
+#!/usr/bin/bash
+for i in 1 2 3 4
+do
+    ./run.py &
+done
+wait
+```
