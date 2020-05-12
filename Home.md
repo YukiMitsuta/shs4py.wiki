@@ -66,11 +66,11 @@ SHScomm	: communicate class of mpi4py
 
 optdigTH : the threshold of potential
 
-           (in metadynamics calculation, the area f(x) < optdigTH as confidence)
+(in metadynamics calculation, the area f(x) < optdigTH as confidence)
 
 eigNth	: threshold of eigen value of hessian on EQ and TS point
 
-          because the points that have small eigen valule, which mean the plain area, cannot apply SHS
+because the points that have small eigen valule, which mean the plain area, cannot apply SHS
 
 const	: class of constants
 
