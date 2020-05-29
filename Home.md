@@ -5,7 +5,9 @@ SHS4py is the python package of the optimizer of a scaled hypersphere search met
 [1] Ohno, K.; Maeda, S. Chem. Phys. Lett. 2004, 384 (4–6), 277–282.  
 [2] Maeda, S.; Ohno, K. Chem. Phys. Lett. 2005, 404 (1–3), 95–99.
 
-Please wait for a publication about this method.
+When you use this script, please refer next article.
+
+[Mitsuta, Yuki, and Yasuteru Shigeta. "Analytical Method Using Scaled Hypersphere Search for High-dimensional Metadynamics Simulations." Journal of Chemical Theory and Computation (2020).](https://pubs.acs.org/doi/10.1021/acs.jctc.0c00010)
 
 # Environment
 
@@ -28,7 +30,7 @@ Furthermore, you can use GPGPU acceleration by using next package.
 
 cupy 6.0.0
 
-# function
+# Function
 
 SHS4py.SHSearch(f, grad, hessian,  
 &emsp;importinitialpointQ = True, initialpoints = None, initialTSpoints = [],  
@@ -51,7 +53,7 @@ parameters:
 &emsp;because the points that have small eigen valule, which mean the plain area, cannot apply SHS  
 **const**	: class of constants  
 
-# Test calculation
+# Test Calculation
 (1) Styblinski–Tang function  
 https://www.sfu.ca/~ssurjano/stybtang.html  
 <img src="https://latex.codecogs.com/gif.latex?f({\bf x})=1/2\sum^d_{i=1}(x_i^4 - 16x_i^2+5x_i)" />  
@@ -113,3 +115,9 @@ do
 done
 wait
 ```
+The calculation can suspend in the middle of SHS calculations. You can stop a calculation of `EQ****` file to add `jobfiles_meta/EQ****/exit.txt`.
+```
+$cd jobfiles_meta/EQ****
+$touch exit.txt
+```
+ If the job is killed until the SHS calculation, remove `jobfiles_meta/*/running.txt` and restart it.
