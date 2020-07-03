@@ -120,4 +120,4 @@ The calculation can suspend in the middle of SHS calculations. You can stop a ca
 $cd jobfiles_meta/EQ****
 $touch exit.txt
 ```
- If the job is killed until the SHS calculation, remove `jobfiles_meta/*/running.txt` and restart it.
+ If the job is killed in the middle of the SHS calculation, remove `jobfiles_meta/*/running.txt` and restart it.
