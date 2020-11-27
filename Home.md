@@ -45,7 +45,7 @@ parameters:
 **initialpoints**	: initial points of EQ optimizations  
 **initialTSpoints** : initial points of TS optimizations  
 **SHSrank**	: rank of MPI    
-**SHSroot**	: root rank of MPI 
+**SHSroot**	: root rank of MPI  
 **SHScomm**	: communicate class of mpi4py  
 **optdigTH** : the threshold of potential  
 &emsp;(in metadynamics calculation, the area f(x) < optdigTH as confidence)  
